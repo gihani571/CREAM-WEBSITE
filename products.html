@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="si">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - KDJ Cream</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-yellow-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html"
+                        class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 to-amber-600 tracking-wider">KDJ
+                        CREAM</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-slate-600 hover:text-yellow-600 font-medium transition">Home</a>
+                    <a href="products.html" class="text-yellow-600 font-bold transition">Products</a>
+                    <a href="about.html" class="text-slate-600 hover:text-yellow-600 font-medium transition">About</a>
+                    <a href="contact.html"
+                        class="text-slate-600 hover:text-yellow-600 font-medium transition">Contact</a>
+                </div>
+
+                <!-- Mobile button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-yellow-600 focus:outline-none">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <a href="index.html" class="block py-3 px-4 text-slate-600 hover:bg-yellow-50">Home</a>
+            <a href="products.html" class="block py-3 px-4 text-slate-600 hover:bg-yellow-50">Products</a>
+            <a href="about.html" class="block py-3 px-4 text-slate-600 hover:bg-yellow-50">About</a>
+            <a href="contact.html" class="block py-3 px-4 text-slate-600 hover:bg-yellow-50">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Product Header -->
+    <div class="pt-32 pb-12 bg-white text-center">
+        <h1 class="text-4xl font-bold text-slate-900">Our Signature Collection</h1>
+        <p class="mt-4 text-slate-500">Premium skincare crafted for perfection</p>
+    </div>
+
+    <!-- Product Grid -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+            <!-- Product Image -->
+            <div class="sticky top-24">
+                <div class="relative group rounded-3xl overflow-hidden shadow-2xl border border-white/50 bg-white">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-yellow-50 to-transparent opacity-50"></div>
+                    <!-- Placeholder until image generation works -->
+                    <img src="https://placehold.co/800x800/FEF3C7/B45309?text=KDJ+Premium+Cream" alt="KDJ Cream Jar"
+                        class="w-full h-auto object-cover transform group-hover:scale-105 transition duration-500">
+                    <div
+                        class="absolute top-4 left-4 bg-yellow-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                        Best Seller</div>
+                </div>
+            </div>
+
+            <!-- Product Details -->
+            <div class="space-y-8 bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900">KDJ Ultra-Glow Face Cream</h2>
+                    <p class="text-sm text-slate-500 mt-2">The secret to flawless, radiant skin.</p>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <span class="text-3xl font-bold text-yellow-600">Rs. 2,500</span>
+                    <span class="text-lg text-slate-400 line-through">Rs. 3,500</span>
+                    <span class="px-2 py-1 bg-green-100 text-green-700 text-xs font-bold rounded">Save 28%</span>
+                </div>
+
+                <div class="prose text-slate-600">
+                    <p>Designed for daily use, the KDJ Ultra-Glow Face Cream hydrates while targeting uneven skin tone
+                        and texture. Infused with Vitamin E and Aloe Vera, it provides a protective barrier against
+                        environmental stressors.</p>
+                </div>
+
+                <!-- Quantity & Add to Cart -->
+                <div class="pt-6 border-t border-slate-100">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <label for="quantity" class="font-medium text-slate-700">Quantity:</label>
+                        <div class="flex items-center border border-slate-300 rounded-lg">
+                            <button class="px-3 py-1 text-slate-500 hover:bg-slate-100 transition rounded-l"
+                                onclick="updateQuantity(-1)">-</button>
+                            <input type="number" id="quantity" value="1" min="1"
+                                class="w-12 text-center border-none focus:ring-0 appearance-none bg-transparent">
+                            <button class="px-3 py-1 text-slate-500 hover:bg-slate-100 transition rounded-r"
+                                onclick="updateQuantity(1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button
+                            class="flex-1 px-8 py-4 bg-yellow-500 hover:bg-yellow-400 text-white font-bold rounded-xl shadow-lg hover:shadow-yellow-200 transition transform hover:-translate-y-1 text-lg">
+                            Add to Cart
+                        </button>
+                        <button
+                            class="flex-1 px-8 py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition transform hover:-translate-y-1 text-lg">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Accordion for more info -->
+                <div class="pt-8 space-y-4">
+                    <details class="group border-b border-slate-200 pb-4 cursor-pointer">
+                        <summary class="flex justify-between items-center font-medium list-none text-slate-800">
+                            <span>Key Ingredients</span>
+                            <span class="transition group-open:rotate-180">
+                                <svg fill="none" class="w-5 h-5" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </span>
+                        </summary>
+                        <div class="text-slate-600 mt-4 text-sm leading-relaxed">
+                            Aloe Vera Extract, Vitamin E, Jojoba Oil, Shea Butter, purified water, glycerin, and natural
+                            fragrance.
+                        </div>
+                    </details>
+                    <details class="group border-b border-slate-200 pb-4 cursor-pointer">
+                        <summary class="flex justify-between items-center font-medium list-none text-slate-800">
+                            <span>How to Use</span>
+                            <span class="transition group-open:rotate-180">
+                                <svg fill="none" class="w-5 h-5" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </span>
+                        </summary>
+                        <div class="text-slate-600 mt-4 text-sm leading-relaxed">
+                            Apply a small amount to clean face and neck in the morning and evening. Massage gently in
+                            upward circular motions until fully absorbed.
+                        </div>
+                    </details>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            &copy; 2024 KDJ Cream. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function updateQuantity(change) {
+            const input = document.getElementById('quantity');
+            let val = parseInt(input.value);
+            val = isNaN(val) ? 1 : val;
+            val += change;
+            if (val < 1) val = 1;
+            input.value = val;
+        }
+    </script>
+</body>
+
+</html>
